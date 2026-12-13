@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.frame{width:1280px;height:720px;padding:56px 64px}
+h2{font:700 40px/1.1 Inter;letter-spacing:-.025em;margin:14px 0 8px}
+.lead{font:400 18px Inter;color:var(--text-secondary)}
+.stack{display:flex;gap:2px;height:64px;margin:74px 0 0;border-radius:6px;overflow:visible}
+.seg{position:relative;height:100%;border-radius:4px}
+.seg .t{position:absolute;bottom:calc(100% + 10px);left:0;white-space:nowrap;font:500 14px 'JetBrains Mono';color:var(--text-secondary)}
+.seg .t b{display:block;font:700 22px 'JetBrains Mono';color:var(--text-primary);margin-bottom:3px}
+.hatch{background:repeating-linear-gradient(45deg,var(--opus) 0 7px,#1f5a99 7px 12px)}
+.axis{display:flex;justify-content:space-between;margin-top:10px}
+.callout{margin-top:26px;display:flex;gap:16px;align-items:flex-start;padding:18px 22px;border-left:3px solid var(--opus);background:rgba(51,140,237,.07);border-radius:0 10px 10px 0}
+.callout p{font:400 17px/1.5 Inter;color:var(--text-primary)} .callout p span{color:var(--text-secondary)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.card{padding:22px 24px}
+.card .k{font:700 38px 'JetBrains Mono';letter-spacing:-.03em;margin:8px 0 6px}
+.card .d{font:400 15px/1.45 Inter;color:var(--text-secondary)}
+.legend{display:flex;gap:22px;margin-top:14px;font:500 13px 'JetBrains Mono';color:var(--text-secondary)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+</style></head><body><div class="frame">
+<div class="eyebrow">MEASURED · 5 weeks of my Claude Code use · API list prices</div>
+<h2>Where $12,206 of API-equivalent spend went</h2>
+<div class="lead">Routing saved $2,369. Measuring it showed where the next $2,486 is hiding.</div>
+<div class="stack">
+  <div class="seg" style="flex:3517;background:var(--opus)"><div class="t"><b>$3,517</b>main Opus</div></div>
+  <div class="seg hatch" style="flex:4972"><div class="t"><b>$4,972</b>subagents still on Opus</div></div>
+  <div class="seg" style="flex:2362;background:var(--sonnet)"><div class="t"><b>$2,362</b>Sonnet</div></div>
+  <div class="seg" style="flex:1338;background:var(--fable)"><div class="t"><b>$1,338</b>Fable</div></div>
+  <div class="seg" style="flex:17;min-width:4px;background:var(--haiku)"></div>
+</div>
+<div class="legend"><span><i style="background:var(--opus)"></i>Opus 5.5</span><span><i class="hatch"></i>Opus, as subagent</span><span><i style="background:var(--sonnet)"></i>Sonnet 5.5</span><span><i style="background:var(--fable)"></i>Fable 5.2</span><span><i style="background:var(--haiku)"></i>Haiku 5.5 · $17</span></div>
+<div class="callout"><p><b>The leak:</b> 38,054 subagent calls ran on Opus because workflow and general-purpose agents inherit the main model when <span class="mono" style="color:var(--text-primary)">model:</span> is not set. <span>On Sonnet, the same tokens would cost half.</span></p></div>
+<div class="cards">
+  <div class="card"><div class="eyebrow">ROUTED CALLS</div><div class="k" style="color:var(--sonnet)">−50%</div><div class="d">59,507 Sonnet/Haiku calls: $2,362 instead of $4,731 on Opus.</div></div>
+  <div class="card"><div class="eyebrow">STILL ON THE TABLE</div><div class="k" style="color:var(--opus)">−$2,486</div><div class="d">if the Opus subagents above had <span class="mono">model: sonnet</span>.</div></div>
+  <div class="card"><div class="eyebrow">THE EXPENSIVE CHECK</div><div class="k" style="color:var(--fable)">$1,338</div><div class="d">4,655 Fable calls. Why the critic is kept to three cases.</div></div>
+</div>
+</div></body></html>

@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.frame{width:960px;height:540px;padding:34px 40px}
+.main{position:absolute;left:40px;top:92px;width:250px;height:314px;padding:24px}
+.main h3{font:700 26px Inter;letter-spacing:-.02em;margin:10px 0 6px}
+.main p{font:400 14px/1.5 Inter;color:var(--text-secondary)}
+.lane{position:absolute;left:520px;width:400px;height:68px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between}
+.lane .n{font:600 17px 'JetBrains Mono'} .lane .m{font:400 13px 'JetBrains Mono';color:var(--text-secondary);margin-top:4px}
+.lane .c{font:700 22px 'JetBrains Mono';color:var(--text-secondary);min-width:34px;text-align:right}
+.task{position:absolute;padding:8px 12px;border-radius:8px;background:#2a2a2a;border:1px solid #3a3a3a;font:500 13px 'JetBrains Mono';white-space:nowrap;color:var(--text-primary)}
+.top{position:absolute;left:40px;top:30px;right:40px;display:flex;justify-content:space-between;align-items:baseline}
+.top h2{font:700 22px Inter;letter-spacing:-.01em}
+.meter{position:absolute;left:40px;right:40px;bottom:30px;height:74px;padding:14px 20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:center}
+.meter .v{font:700 24px 'JetBrains Mono'} .meter .l{font:400 12px 'JetBrains Mono';color:var(--text-secondary);margin-bottom:4px}
+</style></head><body><div class="frame">
+<div class="top"><h2>One planner. Four cheaper hands.</h2><span class="eyebrow">claude-code-cost-crew</span></div>
+<div class="card main"><div class="eyebrow">MAIN</div><h3><span class="dot" style="background:var(--opus);width:12px;height:12px"></span> Opus 5.5</h3><p>Plans, judges, integrates. Hands down the rest and verifies each summary.</p><div class="mono" style="position:absolute;left:24px;right:24px;bottom:22px;font-size:11px;line-height:1.8;color:var(--text-tertiary);border-top:1px solid var(--line);padding-top:12px">keeps: plan · judgment<br>delegates: find · read · edit</div></div>
+<div id="lanes"></div><div id="tasks"></div>
+<div class="card meter">
+  <div><div class="l">same work on Opus</div><div class="v" id="a" style="color:var(--opus)">$0</div></div>
+  <div><div class="l">with the crew</div><div class="v" id="b" style="color:var(--sonnet)">$0</div></div>
+  <div><div class="l">saved · 5 weeks, measured</div><div class="v" id="c" style="color:var(--text-primary)">$0</div></div>
+</div>
+</div>
+<script>
+const LANES=[["haiku-scout","Haiku 5.5 · $0.50/M out","--haiku"],["sonnet-researcher","Sonnet 5.5 · $10/M out","--sonnet"],["sonnet-worker","Sonnet 5.5 · $10/M out","--sonnet"],["fable-critic","Fable 5.2 · $40/M out · rare","--fable"]];
+const Y0=92,DY=82;
+document.getElementById('lanes').innerHTML=LANES.map((l,i)=>`<div class="card lane" id="L${i}" style="top:${Y0+i*DY}px"><div><div class="n"><span class="dot" style="background:var(${l[2]})"></span> ${l[0]}</div><div class="m">${l[1]}</div></div><div class="c" id="C${i}">0</div></div>`).join('');
+const TASKS=[["where is parse_config defined?",0],["compare 3 pricing pages + sources",1],["rename foo→bar in 12 files, test",2],["count TODOs in src/",0],["summarize the changelog",1],["verify release numbers",3]];
+document.getElementById('tasks').innerHTML=TASKS.map((t,i)=>`<div class="task" id="T${i}" style="opacity:0">${t[0]}</div>`).join('');
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, clamp=x=>Math.max(0,Math.min(1,x));
+const fmt=v=>'$'+Math.round(v).toLocaleString('en-US');
+function render(t){ // t in seconds, loop 9s
+  const cnt=[0,0,0,0];
+  TASKS.forEach((tk,i)=>{
+    const el=document.getElementById('T'+i), s=0.4+i*1.05, p=clamp((t-s)/0.9), lane=tk[1];
+    const x0=300,y0=232, x1=508, y1=Y0+lane*DY+18;
+    const e=ease(p); const x=x0+(x1-x0)*e, y=y0+(y1-y0)*e - Math.sin(Math.PI*e)*30;
+    const fade=t<s?0:(p<1?1:clamp(1-(t-s-0.9)/0.25));
+    el.style.opacity=fade; el.style.left=x+'px'; el.style.top=y+'px'; el.style.transform=`translateX(${-100*e}%) scale(${0.9+0.1*Math.sin(Math.PI*e)})`;el.style.transformOrigin='right center';
+    if(p>=1) cnt[lane]++;
+  });
+  LANES.forEach((l,i)=>{
+    document.getElementById('C'+i).textContent=cnt[i];
+    const lastHit=Math.max(...TASKS.map((tk,j)=>tk[1]==i?0.4+j*1.05+0.9:-9).filter(v=>v<=t),-9);
+    const glow=clamp(1-(t-lastHit)/0.6);
+    document.getElementById('L'+i).style.borderColor=glow>0?`color-mix(in srgb, var(${l[2]}) ${Math.round(glow*100)}%, #2c2c2c)`:'#2c2c2c';
+    document.getElementById('C'+i).style.color=cnt[i]?`var(${l[2]})`:'#9c9c9c';
+  });
+  const k=ease(clamp((t-0.4)/6.6));
+  document.getElementById('a').textContent=fmt(4731*k);
+  document.getElementById('b').textContent=fmt(2362*k);
+  document.getElementById('c').textContent=fmt(2369*k);
+}
+render(0);
+</script></body></html>
