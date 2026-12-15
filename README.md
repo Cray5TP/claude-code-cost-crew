@@ -28,6 +28,12 @@
 
 <p align="center"><img src="assets/flow.gif" alt="Opus plans; lookups go to Haiku, reading and edits to Sonnet, rare final checks to Fable" width="88%"></p>
 
+## Before → After
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+Left: raw subagent transcript lines (synthetic data). Right: what `python measure.py` prints for the same transcripts. Regenerate with `python analysis/before_after.py`.
+
 ## 🤔 Why
 
 By default, the main Claude Code model also does the lookups, the reading and the routine edits. Those jobs don't need Opus. These four agents take them, each with a narrow tool list, and the main model keeps planning and judgment.

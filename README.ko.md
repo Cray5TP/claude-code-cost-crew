@@ -21,6 +21,12 @@
 
 <p align="center"><img src="assets/flow.gif" alt="Opus가 계획하고, 찾기는 Haiku, 읽기·수정은 Sonnet, 드문 최종 검수는 Fable" width="88%"></p>
 
+## 전후 비교
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+왼쪽은 서브에이전트 원본 기록 줄(합성 데이터), 오른쪽은 같은 기록에 `python measure.py`를 돌린 실제 출력이에요. `python analysis/before_after.py`로 다시 만들 수 있어요.
+
 ## 🤖 에이전트 4개
 
 | 에이전트 | 모델 | 쓰는 일 | 파일 수정 | 출력 $/100만 토큰 |
