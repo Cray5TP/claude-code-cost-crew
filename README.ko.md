@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="5주 실측 $2,369 절약" width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="5주 실측 $2,369 절약" width="100%"></p>
 
 <h1 align="center">💸 Opus에게 grep을 안 시켰더니<br>5주에 $2,369를 아꼈어요</h1>
 
@@ -14,7 +14,7 @@
 
 <p align="center"><a href="#-설치">🚀 30초 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#-내-기록으로-재-보기">🔬 내 기록으로 재 보기</a> · <a href="README.md">🇺🇸 English</a></p>
 
-<p align="center"><img src="assets/savings.png" alt="비용 구성" width="100%"></p>
+<p align="center"><img src="assets/savings.ko.png" alt="비용 구성" width="100%"></p>
 
 > [!TIP]
 > **이미 하위 에이전트를 쓰고 있다면** `python measure.py`부터 돌려 보세요. 내 기록에서 얼마나 아꼈고, 얼마가 아직 Opus로 새는지 보여 줘요.
@@ -23,7 +23,7 @@
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="Before and after" width="100%"></p>
 
 왼쪽은 서브에이전트 원본 기록 줄(합성 데이터), 오른쪽은 같은 기록에 `python measure.py`를 돌린 실제 출력이에요. `python analysis/before_after.py`로 다시 만들 수 있어요.
 
@@ -56,7 +56,7 @@ sh install.sh ko         # Windows: .\install.ps1 -Lang ko
 - **새는 곳**: $4,972어치 하위 작업이 여전히 Opus로 돌았고, **그중 97%가 `model:`을 안 정한 `general-purpose` 에이전트**였어요.
 - **반론 검증**: "Opus였다면 토큰을 덜 썼을 것"이라는 가정을 1만 번 시뮬레이션해도 95% 경우에서 **$1,865 이상** 아꼈어요.
 
-방법·가정·한계는 **[결과 발표 자료 8장(PDF)](docs/results.pdf)**([PPTX](docs/results.pptx))에 있어요.
+방법·가정·한계는 **[결과 발표 자료 8장(PDF)](docs/results.ko.pdf)**([PPTX](docs/results.ko.pptx))에 있어요.
 
 ## 🔬 내 기록으로 재 보기
 
