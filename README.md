@@ -23,6 +23,10 @@
 
 <p align="center"><img src="assets/savings.png" alt="Where $12,206 of API-equivalent spend went" width="100%"></p>
 
+## 🌱 New here?
+
+Claude Code is an AI coding assistant. It can hand small jobs (finding a file, reading a page, a routine edit) to helper "subagents". If nobody says which AI model a helper should use, it quietly uses the biggest and most expensive one, like hiring a senior architect to carry boxes. This project gives you four ready-made helpers, each pinned to a cheaper model that is good enough for its job, and a tool that measures what that saves. It is for anyone who uses Claude Code a lot and wants a smaller bill. The headline **$2,369 saved in 5 weeks** is what the same work would have cost at Opus prices minus what it really cost on cheaper models (priced at public API list prices; the author is on a subscription, so read it as value, not cash).
+
 > [!TIP]
 > **Already using subagents?** Run `python measure.py` first. It reads your local transcripts and shows how much your subagents saved, and how much is still leaking to Opus.
 
@@ -74,6 +78,8 @@ Five weeks of my own Claude Code use (Nov 6 – Dec 12, 2026), 1,437 subagent ru
 <td><img src="assets/fig4-cumulative.png" alt="Fig. 4 cumulative savings"><br><sub><b>Fig. 4</b> Savings over 32 active days.</sub></td>
 </tr></table>
 
+**What good vs. bad looks like:** a higher saving is better, and a lower "leak" is better. The leak is work that still ran on the expensive model by accident; if your own `measure.py` shows most of your subagent cost on Opus, that is the thing to fix first. For the simulation, what matters is the low end: if the saving is still large in the unlucky 5% of cases, the result does not depend on a lucky guess.
+
 Methods, priors and limitations are in the **[8-slide results deck (PDF)](docs/results.pdf)** ([PPTX](docs/results.pptx)). Limits in one line: one developer, one workload, output quality of routed work not scored, counterfactual modeled.
 
 ## 🔬 Measure your own
@@ -95,6 +101,26 @@ python analysis/analyze.py && python analysis/build_deck.py   # your own figures
 
 - Change `model:` if a model isn't on your plan (for example `sonnet` instead of `fable`).
 - Run `python check.py` after editing; `python test_measure.py` checks the measurement on a synthetic transcript.
+
+## 📖 Words used here
+
+- **Claude Code**: Anthropic's AI assistant that works on code from your terminal.
+- **Subagent**: a helper AI that the main assistant sends a small job to, so the main one can keep planning.
+- **Model (Opus, Sonnet, Haiku, Fable)**: different "sizes" of the AI. Bigger ones think better but cost more; smaller ones are cheaper and quicker.
+- **Token**: a small chunk of text (roughly a short word) that the AI reads or writes. You are billed by how many.
+- **Output $/M tokens**: the price for one million tokens the AI writes back.
+- **API list price**: the public per-token price Anthropic publishes. Used here to put a dollar value on usage, even for subscribers.
+- **Effort**: a setting for how long the AI thinks before answering. More thinking costs more.
+- **grep**: a classic tool for searching text inside many files.
+- **Leak**: spending that slipped onto the expensive model because nobody chose a cheaper one.
+- **`general-purpose` agent**: the all-round default helper. With no model set it copies the main (expensive) model.
+- **Frontmatter**: the small settings block at the top of an agent file (which model, which tools it may use).
+- **Transcript**: the log file Claude Code keeps of each session, including token counts.
+- **Monte Carlo simulation**: trying the calculation 10,000 times with slightly different guesses, to see how much the answer can move.
+- **5th-95th percentile**: the range that covers the middle 90% of those tries, leaving out the luckiest and unluckiest 5% on each side.
+- **Median**: the middle value when results are sorted. **Log scale**: a chart axis where each step multiplies the value, so tiny and huge numbers fit together.
+- **Counterfactual**: "what would have happened otherwise". Here, the cost if Opus had done everything.
+- **PDF / PPTX**: the results deck as a document and as an editable slide file.
 
 ## ⭐ If this saved you money
 
